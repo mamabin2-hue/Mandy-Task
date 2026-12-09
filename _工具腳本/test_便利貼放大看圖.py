@@ -21,13 +21,13 @@ AUTH = mod("""export const getAuth=()=>({currentUser:{uid:'u1',email:'t@test'}})
 export const onAuthStateChanged=(a,cb)=>{setTimeout(()=>cb({uid:'u1',email:'t@test'}),0);return()=>{}};
 export const signInWithEmailAndPassword=async()=>({});export const createUserWithEmailAndPassword=async()=>({});
 export const signOut=async()=>{};export const sendPasswordResetEmail=async()=>{};
-export const setPersistence=async()=>{};export const browserLocalPersistence={};""")
+export const setPersistence=async()=>{};export const deleteUser=async()=>{};export const browserLocalPersistence={};""")
 FS = mod("""export const getFirestore=()=>({});
 export const doc=(db,...p)=>({path:p.join('/')});
 const snap=(d)=>({exists:()=>!!d,data:()=>d,metadata:{hasPendingWrites:false}});
 export const onSnapshot=(ref,cb)=>{ if(ref.path.endsWith('state/main')) setTimeout(()=>cb(snap(window.__DATA)),50); else setTimeout(()=>cb(snap(null)),50); return()=>{} };
 export const setDoc=async(ref,d)=>{ if(ref.path.endsWith('state/main')) window.__saved=d; };
-export const getDoc=async()=>snap(null);
+export const getDoc=async(ref)=>snap(ref.path.endsWith('state/main')?window.__DATA:(ref.path==='users/u1'?{createdAt:1}:null));
 export const deleteDoc=async()=>{};""")
 
 page_src = (src.replace('"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"', json.dumps(APP))
