@@ -2693,12 +2693,6 @@
                   );
                })}
             </div>
-            {lightbox && (
-              <div className="fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-6 cursor-zoom-out animate-in fade-in duration-150" onClick={() => setLightbox(null)}>
-                <img src={lightbox} alt="放大檢視" className="max-w-full max-h-full rounded-lg shadow-2xl" onClick={(e) => e.stopPropagation()} />
-                <button onClick={() => setLightbox(null)} className="absolute top-5 right-5 w-10 h-10 bg-white/90 rounded-full flex items-center justify-center text-slate-700 hover:bg-white shadow-lg" title="關閉"><X className="w-5 h-5" /></button>
-              </div>
-            )}
 
           </div>
         );
@@ -3666,6 +3660,13 @@
               </div>
             );
           })()}
+          {/* 圖片放大：放在最外層、層級高於便利貼放大視窗，兩處點圖都看得到 */}
+          {lightbox && (
+            <div className="fixed inset-0 z-[200] bg-black/80 flex items-center justify-center p-6 cursor-zoom-out animate-in fade-in duration-150" onClick={() => setLightbox(null)}>
+              <img src={lightbox} alt="放大檢視" className="max-w-full max-h-full rounded-lg shadow-2xl" onClick={(e) => e.stopPropagation()} />
+              <button onClick={() => setLightbox(null)} className="absolute top-5 right-5 w-10 h-10 bg-white/90 rounded-full flex items-center justify-center text-slate-700 hover:bg-white shadow-lg" title="關閉"><X className="w-5 h-5" /></button>
+            </div>
+          )}
         </div>
       );
     }
